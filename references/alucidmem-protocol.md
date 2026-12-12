@@ -19,7 +19,7 @@ asdd=stateless skill; project state=`.alucidmem/` (git-tracked). No state.md, no
 [RULES]
 1 session start|after compaction|role switch in new session→`pack --role R --epic E --query <task words>`. never re-read old chat.
 2 every role switch→`handoff` (role,task,step,next + decisions/files). Only passed fields change. decisions append (≤10, oldest pruned) → durable knowledge goes to `save`, not decisions.
-3 durable knowledge→`save`; same `--type --topic --scope` updates in place. owner=role name. one fact per record. no secrets, raw logs, chat.
+3 durable knowledge→`save` (same topic overwrites body AND owner: `get` first; owned by another role→save new topic with `--supersedes`); same `--type --topic --scope` updates in place. owner=role name. one fact per record. no secrets, raw logs, chat.
 4 before any code change→`code find`/`code outline`; honor `STALE`, `anchor_state`. Coverage line absent→never claim a symbol does not exist.
 5 `END used= budget= dropped=` dropped>0→raise `--budget` or add `--query`; never assume completeness.
 6 anchors: `--anchor path#Symbol` binds record to code; drift→re-check code vs record, then `touch` or supersede.

@@ -44,7 +44,7 @@ G3 constitution gate and G6 manual certification are human in every tier. Auto g
 
 [6 BUDGET — per epic, set at open]
 defaults: trivial `rounds=1 tok=30k` | normal `rounds=4 tok=150k` | major `rounds=8 tok=400k`. rounds=review rejections+test fails allowed before escalation.
-agrill `budget_hint`: use if within 2× of default, else default + note.
+agrill `budget_hint` (`rounds=N tok=Kk`, advisory): use if within 2× of default, else default + note.
 tracking: after each reject|fail increment `used=r/N` in `--budget`. tokens: record only if tool exposes usage; else rounds+tasks only.
 exhausted→STOP autopilot: `next=human:BLOCKED`, blocker `budget: <diagnosis 1 line>`. light: director may grant +50% once (log `DEC`); medium|heavy: ask user.
 closure: log `budget used=<r>/<N> tok=<used|n/a>` in `log/<id>`.
