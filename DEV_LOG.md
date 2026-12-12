@@ -1,6 +1,12 @@
 # DEV_LOG — asdd-skill
 Reverse chronological. Max 10 lines per entry.
 
+## [2026-12-11] - F5 pilot 1 + doc fixes
+Changes:
+- Pilot sdd vs asdd, 2 tasks (TS trivial, JS normal), 1 run each: objective 5/5 both; judge (blind) t1 3/3, t2 sdd 1 vs asdd 3; total sdd 9+7, asdd 9+9. Data in SWE/_SKILLs/asdd-evals/results/pilot-1.json
+- Fixes from arm friction: guardrail body `scope:` vs CLI `--scope`; direct-forbidden only for path-specific CHECKs; adopt closes idle `main` epic and handles no-git; no-git CHECKs use rg/file lists
+Validation: not measured: tokens, time; n=1; trivial work shows heavy asdd read/adopt cost (~70KB refs).
+
 ## [2026-12-11] - from-grill: split plans
 Changes:
 - commands.md from-grill: plan record fields group/order/siblings (agrill 0.2.0) -> take only the handed plan's epics; siblings are later work

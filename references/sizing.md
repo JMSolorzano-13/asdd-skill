@@ -25,7 +25,7 @@ promotion mid-run (logged `DEC promote`): trivial→normal when R found|≥2 rev
 | trivial | direct | `spec/<id>` 5 lines (goal, acceptance, files) | implementer→review-lite→tester(smoke)→closure line. no plan/tasks. |
 | normal | standard | spec(lean)+plan+tasks | full autopilot loop |
 | major | full | spec+plan+tasks+peer challenge+CERT | full loop + stricter gates |
-direct forbidden when R≠none, or any guardrail CHECK touches the path.
+direct forbidden when R≠none, or a path-specific guardrail CHECK touches the path (a guardrail with `scope: all` or tests-only does not count).
 
 [5 RIGOR by impact tier] never lowered: guardrails, secrets, data safety, constitution gate G3, manual cert G6.
 | | light | medium | heavy |

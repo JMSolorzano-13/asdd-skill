@@ -26,7 +26,7 @@ VERIFIER≠WRITER (medium|heavy, risk=high): review (and tester CERT) run by a d
 [GIT] git repo present:
 - standard|full: `git checkout -b spec/<id>-<slug>` at G1 end (lanes: branch given). per-task commits. closure: run test suite once as merge validation; `git merge --no-ff spec/<id>-<slug>` into base branch (checked out at invocation); log merge hash in epic decision; keep branch. lanes: coordinator merges (lanes.md).
 - direct: commit on current branch.
-- no git: skip branch/merge; `Files:` still tracked via epic `--file`.
+- no git: skip branch/merge; `Files:` still tracked via epic `--file`. Guardrail CHECKs that need a diff use file lists or `rg` patterns instead.
 Never push unless user asks.
 
 [CONTEXT DISCIPLINE] quiet test output (failures only, tail ≤40 lines) | review diffs not whole files | no re-reading read files | targeted edits | after every role switch no re-pack unless context lost | ≥2 epics closed in a session (chain)→STOP with `RESUME: /asdd-skill continue` (fresh session reloads via pack).

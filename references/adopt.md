@@ -2,9 +2,9 @@
 No forced migration. `.sdd-skill/` never modified or deleted by asdd. Never run sdd-skill and asdd-skill on the same epic at once.
 
 [P0 PRE-FLIGHT]
-1 `alucidmem version`≥0.2.0 else STOP (install: see README). 2 git status clean? (offer commit/stash; adopt writes only `.alucidmem/`). 3 `alucidmem init --project <name>` (safe twice). 4 detect sources: `.sdd-skill/` | `.grill/` | `.gamedev/` | none.
+1 `alucidmem version`≥0.2.0 else STOP (install: see README). 2 git status clean? (offer commit/stash; adopt writes only `.alucidmem/`). Not a git repo→say so once, continue; CHECKs must not rely on `git diff` (use `rg`/file lists/observables). 3 `alucidmem init --project <name>` (safe twice). 4 detect sources: `.sdd-skill/` | `.grill/` | `.gamedev/` | none.
 [P1 IMPORT branch A — `.sdd-skill/` present]
-1 `alucidmem import sdd .sdd-skill` (dry run) → show counts: records by type, epic from state.md, redactions. 2 user ok (light: auto; else 1 confirm) → `--apply`.
+1 `alucidmem import sdd .sdd-skill` (dry run) → show counts: records by type, epic from state.md, redactions. 2 user ok (light: auto; else 1 confirm) → `--apply`. 3 imported `main` epic idle with no task→`alucidmem update`/close it as done so it does not use a lane slot; keep only if it holds in-flight work.
 3 imported active epic keeps its sdd id (e.g. `bug-002-w5k-...`) and role/next from state.md; `continue` resumes it under asdd (map unknown role→planner and re-pack). result mapping: context_ai→architecture | constitution+ADR split per `## ` section→rule+adr | TECH_STACK→stack | agents.md→reference | DEV_LOG,TECH_DEBT,decisions.log→log | specs/*/spec.md→feature | state.md→epic (active spec only).
 4 gaps asdd needs that sdd never had: create `quality_profile` (infer from observed code+constitution; presets), seed `guardrail`s (guardrails-seed.md + any "never touch"/read-only rule found in constitution), `asdd/version`, `feature map/<area>` for top modules.
 5 imported rules are law only after user reads them: present "N rules, M adrs imported" + 5 most binding rules; ask `ok`/`fix`. (constitution stays authoritative; no re-writing.)
