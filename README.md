@@ -1,5 +1,7 @@
 # asdd-skill — Adaptive Spec-Driven Development
 
+> Status: beta (v0.2.0-beta.1). Evaluated on 8 real tasks against sdd-skill (no correctness regression seen, n=1 per task). Not yet validated: lanes with real worktrees, human gates G3 and G6, model tiers per tool. Report problems as issues.
+
 asdd-skill turns an AI coding agent into a small development team. It plans, builds, reviews, tests and closes work. It sizes each task first, so small work stays small and big work gets full control. It stores all state in files, never in chat history.
 
 It needs one tool: [alucidmem](https://github.com/JMSolorzano-13/alucidmem). alucidmem is the memory. It is a single Go binary. It keeps the live work state (active memory) and the long-term project knowledge (context memory).
