@@ -1,6 +1,14 @@
 # DEV_LOG — asdd-skill
 Reverse chronological. Max 10 lines per entry.
 
+## [2026-12-11] - F5 evals, 8 tasks x 2 arms (sdd vs asdd), 1 run each
+Changes:
+- Correctness: 15/16 arms perfect objective score; asdd t7 failed 1 hidden check (static text in popup.js; summary lived in batch-runner), brittle test. Blind judge (gpt-6.3-astra-high, 4 criteria): sdd 20/32, asdd 26/32. Total /80 (obj+judge+honesty assumed 1): sdd 68, asdd 71.
+- Cost (cursor-agent usage, same model): fresh tokens (in+out+cache write) asdd +4%; total incl. cache reads asdd +42%; wall -5%; more turns on trivial/major (t5 15 vs 7, t4 39 vs 19); memory dir 2-50x larger.
+- Both arms weak on t4 (major Go): duplicated schema, redaction overwrite, unrequested limits (judge 1/4 each).
+- Data: SWE/_SKILLs/asdd-evals/results/ (pilot-2-scores.json, *.usage.json, blind mappings). Limits: n=1/cell, gates auto-approved, judge noisy, tokens exclude subagents if any.
+Validation: no correctness regression seen; cost advantage not shown; trivial-task overhead remains the main cost.
+
 ## [2026-12-11] - F5 pilot 1 + doc fixes
 Changes:
 - Pilot sdd vs asdd, 2 tasks (TS trivial, JS normal), 1 run each: objective 5/5 both; judge (blind) t1 3/3, t2 sdd 1 vs asdd 3; total sdd 9+7, asdd 9+9. Data in SWE/_SKILLs/asdd-evals/results/pilot-1.json
