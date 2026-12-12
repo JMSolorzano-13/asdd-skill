@@ -1,6 +1,11 @@
 # DEV_LOG — asdd-skill
 Reverse chronological. Max 10 lines per entry.
 
+## [2026-12-11] - from-grill: split plans
+Changes:
+- commands.md from-grill: plan record fields group/order/siblings (agrill 0.2.0) -> take only the handed plan's epics; siblings are later work
+Validation: doc-only, additive; no field renamed.
+
 ## [2026-12-11] - v0.1.0 initial release
 Changes:
 - New skill from sdd-skill 1.12.1 baseline; sdd-skill untouched. Memory = alucidmem >=0.2.0 only.
