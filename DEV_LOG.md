@@ -1,6 +1,13 @@
 # DEV_LOG — asdd-skill
 Reverse chronological. Max 10 lines per entry.
 
+## [2026-12-12] - Bulk adopt of 11 sdd projects (+ closure of 3 specs)
+Changes:
+- sdd closed by user attestation: code_iopendeployer (spec-015, bug-010), tequitl-sat-documents (bug-001), sprint-swiftbar (active.json normalized)
+- adopted via `import sdd` + gap-fill (quality/stack, gr/*, map/*, stack/main, arch/overview, asdd/version): skill_set_local_connectivity, sprint-swiftbar, go-sat-carta, solucioncp, inmoba, tequitl-sat-documents, tequitl, bevy-tetris, chrome_ext_xml_pdf, raycast-brave-opener, iopendeployer20. Records 42-131 each; guardrails 12-24
+- friction folded into adopt.md FIELD NOTES (topic names, silent import skips/truncation, non-git CHECKs, save stdin, code index limits)
+Validation: `alucidmem verify` exit 0 in 10/11; iopendeployer20 only warning context_oversized (72k>60k). Rules imported await user confirmation.
+
 ## [2026-12-11] - v0.2.0 beta: fast path for trivial work (ODD keep-small-work-small)
 Changes:
 - New references/direct.md + SKILL.md "FAST PATH FIRST": trivial requests skip entry sequence, adopt, 7-role prompts, spec/plan docs, gates, subagents; RED test -> change -> verify -> review-lite(6) -> 1 log line; promote on risk/>3 files/2 failures/behavioral ambiguity; adopt deferred to first standard|full task

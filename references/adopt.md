@@ -17,5 +17,14 @@ No forced migration. `.sdd-skill/` never modified or deleted by asdd. Never run 
 [P2 FINISH] `alucidmem verify` 0 errors; `status`; `save reference asdd/version`; print: records created, rules awaiting confirm, next `new "<desc>"`.
 [P3 NO MANDATORY STABILIZATION EPIC] sdd forced spec-001-consolidate. asdd: optional. Existing code obeys new rules as touched (boy-scout, within task `Files:`); never retrofit whole codebase; never two standards (deviations listed in debt).
 [from agrill] `.grill/plans/*` present→list plans; offer `from-grill`.
+[FIELD NOTES 2026-12-12, 11 real projects] 
+1 import topics are `tech_stack` (stack) and `import/context_ai` (architecture), NOT `stack/main`/`arch/overview`. Always create the canonical topics with `--supersedes <imported id>`; constitution sections >=§4 may import as `constitution/adr-NNN` (cosmetic).
+2 import reads only context_ai, constitution, ADRs, TECH_STACK, DEV_LOG, decisions.log, agents.md, `specs/*/spec.md`. NOT imported: bug specs without spec.md (bug.md), plan/tasks/checklist, prompts, human, baseline. Long bodies truncate silently (`...[truncated on import]`); dry run does not list skips → read `.sdd-skill` for those if needed.
+3 `.gamedev/`/`.grill/` are not imported by branch A; if present and newer than `.sdd-skill/`, tell user (state may be stale) and offer `from-grill`.
+4 non-git: baseline marker for read-only CHECKs = `find <path> -type f -newermt "<adoption day+1>"`.
+5 `save`: body via stdin heredoc when `--body` omitted; `--body` with `\x27` stores literally. Flag `--source inferred` exists (use it plus `source=inferred` in body).
+6 `code index`: Bash unsupported (anchors fail → mark UNANCHORED); plain-substring `code find`; no ignore option (vendored/backup trees get indexed); `code outline` empty for top-level-only files.
+7 never `cat` `*.conf`/`.env*` while searching for tooling; secrets leaked to session output in one run.
+8 preexisting failing tests: record baseline in the guardrail, do not fix during adopt.
 [RULES] adopt writes only `.alucidmem/` (+ nothing else); idempotent (rerun updates by topic_key); `import` redacts secrets; unknown dialect→import what parses, report skipped files; ≥1 gate: user confirmation of rules before they bind.
 [ROLLBACK] delete `.alucidmem/` (git revert of the adopt commit); project code untouched.
