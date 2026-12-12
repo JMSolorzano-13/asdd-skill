@@ -18,9 +18,9 @@ No forced migration. `.sdd-skill/` never modified or deleted by asdd. Never run 
 [P3 NO MANDATORY STABILIZATION EPIC] sdd forced spec-001-consolidate. asdd: optional. Existing code obeys new rules as touched (boy-scout, within task `Files:`); never retrofit whole codebase; never two standards (deviations listed in debt).
 [from agrill] `.grill/plans/*` present→list plans; offer `from-grill`.
 [FIELD NOTES 2026-12-12, 11 real projects] 
-1 import topics are `tech_stack` (stack) and `import/context_ai` (architecture), NOT `stack/main`/`arch/overview`. Always create the canonical topics with `--supersedes <imported id>`; constitution sections >=§4 may import as `constitution/adr-NNN` (cosmetic).
-2 import reads only context_ai, constitution, ADRs, TECH_STACK, DEV_LOG, decisions.log, agents.md, `specs/*/spec.md`. NOT imported: bug specs without spec.md (bug.md), plan/tasks/checklist, prompts, human, baseline. Long bodies truncate silently (`...[truncated on import]`); dry run does not list skips → read `.sdd-skill` for those if needed.
-3 `.gamedev/`/`.grill/` are not imported by branch A; if present and newer than `.sdd-skill/`, tell user (state may be stale) and offer `from-grill`.
+1 alucidmem >=0.2.1 imports canonical `stack/main`/`arch/overview` and never overwrites a same-topic record not from .sdd-skill. Older 0.2.0 imported `tech_stack`/`import/context_ai` (+ cosmetic `constitution/adr-NNN`): create canonical topics with `--supersedes <imported id>`.
+2 import reads context_ai, constitution, ADRs, TECH_STACK, DEV_LOG, decisions.log, agents.md, `specs/*/spec.md` (+ `bug.md` as `bug/<id>` in >=0.2.1). NOT imported: plan/tasks/checklist, prompts, human, other baseline. >=0.2.1 lists these as `skipped` groups and notes truncation per record; 0.2.0 was silent.
+3 `.gamedev/`/`.grill/` are not imported by branch A (>=0.2.1 prints a `hint` line); if present and newer than `.sdd-skill/`, tell user (state may be stale) and offer `from-grill`.
 4 non-git: baseline marker for read-only CHECKs = `find <path> -type f -newermt "<adoption day+1>"`.
 5 `save`: body via stdin heredoc when `--body` omitted; `--body` with `\x27` stores literally. Flag `--source inferred` exists (use it plus `source=inferred` in body).
 6 `code index`: Bash unsupported (anchors fail → mark UNANCHORED); plain-substring `code find`; no ignore option (vendored/backup trees get indexed); `code outline` empty for top-level-only files.
