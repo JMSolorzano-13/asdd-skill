@@ -1,6 +1,12 @@
 # DEV_LOG — asdd-skill
 Reverse chronological. Max 10 lines per entry.
 
+## [2026-12-11] - v0.2.0 beta: fast path for trivial work (ODD keep-small-work-small)
+Changes:
+- New references/direct.md + SKILL.md "FAST PATH FIRST": trivial requests skip entry sequence, adopt, 7-role prompts, spec/plan docs, gates, subagents; RED test -> change -> verify -> review-lite(6) -> 1 log line; promote on risk/>3 files/2 failures/behavioral ambiguity; adopt deferred to first standard|full task
+- sizing.md [0] + direct track row updated; alucidmem required only for standard|full
+Validation: t1 asdd 12->7 turns, 66k->56k fresh tokens (sdd 76k); t5 15->8 turns, 73k->59k (sdd 51k); t2 (money) correctly stayed standard; hidden+existing+scope 5/5 on all 3. n=1.
+
 ## [2026-12-11] - F5 evals, 8 tasks x 2 arms (sdd vs asdd), 1 run each
 Changes:
 - Correctness: 15/16 arms perfect objective score; asdd t7 failed 1 hidden check (static text in popup.js; summary lived in batch-runner), brittle test. Blind judge (gpt-6.3-astra-high, 4 criteria): sdd 20/32, asdd 26/32. Total /80 (obj+judge+honesty assumed 1): sdd 68, asdd 71.

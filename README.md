@@ -129,11 +129,23 @@ For every `new`, `fix` and `from-grill`, the `@director` does this:
 
 | Size | Track | What you get |
 |---|---|---|
-| trivial | direct | A 5-line spec. Implement, automatic review, smoke test, one-line closure. |
+| trivial | direct | The fast path (see below). No spec files, no adopt, no subagents. Failing test first, change, verify, self-review, one log line. |
 | normal | standard | Lean spec, compact plan, tasks, full autopilot loop. |
 | major | full | Full spec, plan, tasks, peer challenge on high-risk tasks, certification test, stricter gates. |
 
 Size is never decided by file count. Risk surface always lifts the size to at least normal. A task can be promoted during the work. It is never lowered without your words.
+
+#### The fast path for trivial work
+
+Small work stays small. Before the skill reads its long references, it checks whether the request is plainly trivial: the change and its place are named, no risk surface is involved, three files at most, and no active epic touches the same files. If yes, it reads only `references/direct.md` and works inline.
+
+- It does not ask the impact. It assumes `client-small` and says so in one line. You can answer "size X" or "impact Y" to change it.
+- It does not run `init --adopt`, does not write spec, plan or tasks, and does not spawn subagents.
+- It writes a failing test first when the project has a test runner, makes the smallest change, runs the new tests and the tests of the touched code, and checks its own diff against six items. Guardrails in memory still apply.
+- If `.alucidmem/` exists, it saves one `log` record. If not, it writes nothing besides code and tests. The adopt step is deferred to the first standard or full task.
+- It promotes itself to standard when a risk signal appears, when more than 3 files or more than one area are involved, after two failed verifications, or when an ambiguity changes the behavior. Budget: about 10 turns and 30k fresh tokens.
+
+In the pilot measurements (same model, same tasks), the fast path cut a trivial task from 12 to 7 turns and from 66k to 56k fresh tokens. A second trivial task went from 15 to 8 turns.
 
 ### 3.3 Gates by impact tier
 
@@ -316,13 +328,12 @@ Delete `.alucidmem/` (or revert the adopt commit). The project code was never ch
 
 ```text
 You:    /asdd-skill new "el botón Guardar dice 'Guarar'"
-Agent:  Impacto? ... You: mvp
-Agent:  SIZING epic=014-typo size=trivial track=direct impact=mvp gates=auto budget=rounds1/30k
-        [implementer] fixed web/src/Form.tsx:42. review-lite ✓ guardrails ✓. smoke ✓. commit "Task #1: fix label — 1 test".
+Agent:  size=trivial track=direct impact=assumed client-small — say "size X" to change
+        [direct] test first: label test fails ✓. fixed web/src/Form.tsx:42. tests ✓. review-lite ✓. log saved.
         Closed. Check: open /form → button reads "Guardar".
 ```
 
-Direct is blocked when the change touches auth, money, data, schema, contracts, security or any guardrail path. The director promotes it to standard instead.
+Direct is blocked when the change touches auth, money, data, schema, contracts, security or a path guarded by a specific guardrail. The skill promotes it to standard instead.
 
 ### C2. Standard track (normal)
 

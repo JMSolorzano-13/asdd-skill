@@ -1,8 +1,9 @@
 ---
 name: asdd-skill
 description: >
-  Adaptive Specification-Driven Development (ASDD) orchestration skill. Requires alucidmem
-  (.alucidmem/) as its only memory. Use whenever the user mentions /asdd-skill, asdd,
+  Adaptive Specification-Driven Development (ASDD) orchestration skill. Trivial work runs a
+  light inline fast path with no memory needed; standard and full work require alucidmem
+  (.alucidmem/) as the only memory. Use whenever the user mentions /asdd-skill, asdd,
   .alucidmem/, alucidmem, @director, @planner, @architect, @implementer, @review, @tester,
   @sentinel, sizing a task (POC/MVP/production impact), project skills, lanes, or wants to
   start a new project or adapt an existing one with agentic spec-driven development, resume work
@@ -11,14 +12,17 @@ description: >
   runs implement-review-test-sentinel on autopilot with a built-in good-code gate, and keeps
   state in alucidmem files, never in chat history. Trigger even on "continue", "resume",
   "what's next" when a .alucidmem/ folder is likely present.
-skill_version: 0.1.0
+skill_version: 0.2.0
 ---
 
 # ASDD Skill — Adaptive Spec-Driven Development
 Polymorphic agent system, IDE-agnostic. Sole memory = `.alucidmem/` via `alucidmem` (CLI or MCP). Chat history irrelevant. No state.md, no copied prompts. Fix Forward, never revert. Implement only what the spec says. Functional AND good code, proven by running.
 [STYLE] agent-facing text (records, handoffs, prompts, logs): telegraphic English, key=value, no filler/emojis. Human-facing (user's language, ASD-STE100: ≤20 words/sentence, active voice): sizing line, gate prompts, closure brief. Canonical enum values stay English.
 
-## ENTRY SEQUENCE (every invocation)
+## FAST PATH FIRST (ODD: keep small work small)
+Before the entry sequence, for `new "<desc>"`, `fix "<symptom>"` or free text: if the request is plainly trivial (change and place named, no risk surface, ≤3 files, no active epic on the same files) → read ONLY `references/direct.md` and run it inline: no init/adopt, no pack of 7 roles, no spec/plan docs, no subagents, no gates. RED test first, verify, review-lite, 1 log line. Any doubt or risk signal → continue below (promotion rules in direct.md). Everything else below applies to standard|full.
+
+## ENTRY SEQUENCE (every invocation, non-direct)
 0 **alucidmem:** `alucidmem version` ≥0.2.0 else STOP, print install lines (README). Missing `.alucidmem/` → offer `init --new` | `init --adopt`. Use MCP tools if present, else CLI (alucidmem-protocol.md).
 1 **Version (passive):** `get asdd/version`; `skill_v` < `skill_version` → 1 line `asdd v[Y] available; /asdd-skill update`. ≤1×/session.
 2 **Resume:** `alucidmem epics`. One active epic → bind to it. Several (lanes) → coordinator view as @director unless `--epic <id>` given. None → wait for command.
@@ -46,7 +50,7 @@ Other triggers: "continue", "what's next", "resume" → `continue`.
 
 ## CORE FLOW — cycle.md, execution-loop.md
 @director(sizing) → @planner(spec) 🔵G1 → @architect(plan+tasks) 🔵G2 → **AUTOPILOT** { @implementer → @review(auto gate) → @tester } × tasks [fail¹→implementer | fail²→@sentinel] → closure @planner 🔵G3 constitution, G4 brief.
-Tracks by size: **direct** (trivial: 5-line spec, implementer→review-lite→smoke test) | **standard** (normal) | **full** (major: + peer challenge, CERT).
+Tracks by size: **direct** (trivial: fast path, direct.md: no spec docs, no adopt; RED test→change→verify→review-lite→1 log line) | **standard** (normal) | **full** (major: + peer challenge, CERT).
 Gates by impact tier (sizing.md [5]): light(poc,mvp) all auto | medium(client-small) G1 human only if high-risk US | heavy(prod,client-large,strategic) G0,G1,G2,G4,G5 human. **G3 constitution and G6 manual certification are human in every tier.** Autopilot (implement/review/test/sentinel) is always on; it stops only on BLOCKED, G3, G6, budget exhausted.
 
 ## WHAT MAKES CODE "GOOD" — quality-gate.md
@@ -64,7 +68,7 @@ Impact (poc|mvp|prod|client-small|client-large|strategic) asked once, one line. 
 ## FILES
 ```
 .alucidmem/{active/<epic>.md, context/<type>/<id>.md, archive/, index/(ignored), config}   # project (alucidmem)
-references/{alucidmem-protocol, sizing, cycle, execution-loop, quality-gate, project-skills, lanes, delegation, test-budget, bug-mode, adopt, init-new, commands, quality-presets, guardrails-seed}.md
+references/{direct (fast path), alucidmem-protocol, sizing, cycle, execution-loop, quality-gate, project-skills, lanes, delegation, test-budget, bug-mode, adopt, init-new, commands, quality-presets, guardrails-seed}.md
 references/prompts/{director,planner,architect,implementer,review,tester,sentinel}.agent
 references/templates/*  references/agents/{asdd-worker,asdd-verifier}.md
 ```

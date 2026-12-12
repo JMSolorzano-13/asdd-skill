@@ -1,6 +1,8 @@
 # sizing.md — @director step 0. Every `new`, `fix`, `from-grill`. Size by understanding+risk+recoverability, never by file count. AI-only.
 Goal: smallest process that still proves the result. Small stays small; big gets full control. Cheap wins: bug of 3 lines inline beats full cycle.
 
+[0 FAST PATH] trivial requests are caught BEFORE this file is read (SKILL.md FAST PATH FIRST, direct.md). Reaching sizing means the request is not plainly trivial, or a promotion happened.
+
 [1 IMPACT — ask once, one line, user's language]
 Ask: value of this work → `poc | mvp | client-small | client-large | prod | strategic` (+ optional caution `low|normal|high`).
 Skip if: agrill handoff has `impact:` (confirm in same sizing line) | epic already has `impact`.
@@ -22,7 +24,7 @@ promotion mid-run (logged `DEC promote`): trivial→normal when R found|≥2 rev
 [4 TRACK]
 | size | track | artifacts | cycle |
 |---|---|---|---|
-| trivial | direct | `spec/<id>` 5 lines (goal, acceptance, files) | implementer→review-lite→tester(smoke)→closure line. no plan/tasks. |
+| trivial | direct | none by default (direct.md); epic+`spec/<id>` 5 lines only when `.alucidmem/` already holds an active epic flow | direct.md: RED→change→verify→review-lite→log line. no plan/tasks, no adopt, no subagents. |
 | normal | standard | spec(lean)+plan+tasks | full autopilot loop |
 | major | full | spec+plan+tasks+peer challenge+CERT | full loop + stricter gates |
 direct forbidden when R≠none, or a path-specific guardrail CHECK touches the path (a guardrail with `scope: all` or tests-only does not count).
